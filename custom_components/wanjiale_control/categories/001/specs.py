@@ -30,7 +30,7 @@ def _circulation_options() -> Dict[int, str]:
     return {k: options[k] for k in sorted(options)}
 
 
-# 状态位定义见 features_001 的位域部分；冷气泡水状态位不可靠，不做状态判断
+# 状态位定义见 features_001 的位域部分；冷气泡水状态位不可靠，故未提供该实体
 SWITCH_SPECS: Tuple[SwitchSpec, ...] = (
     SwitchSpec("零冷水/即热", "instant_heat", "3 单次循环", "mdi:water-sync", "set_instant_heat", "instant_heat_on"),
     SwitchSpec("增压", "boost", "1 SUR增压", "mdi:rocket-launch-outline", "set_boost", None, True),
