@@ -41,18 +41,12 @@ SWITCH_SPECS: Tuple[SwitchSpec, ...] = (
 
 
 # ======================================================================
-# number：回差温度、浴缸注水量（设备单位为 10L，对外按 L 呈现）
+# number：回差温度
 # ======================================================================
 NUMBER_SPECS: Tuple[NumberSpec, ...] = (
     NumberSpec(
         "回差温度", "diff_temp", "8 回差温度", "mdi:thermometer-lines", "set_diff_temp",
         "diff_temp", f001.DIFF_TEMP_MIN, f001.DIFF_TEMP_MAX, 1, "°C",
-    ),
-    NumberSpec(
-        "浴缸注水量", "bath_volume", "浴缸注水量", "mdi:bathtub-outline", "set_bath_volume",
-        "target_volume",
-        f001.BATH_VOLUME_MIN * 10, f001.BATH_VOLUME_MAX * 10, f001.BATH_VOLUME_STEP * 10, "L",
-        scale=10,
     ),
 )
 
