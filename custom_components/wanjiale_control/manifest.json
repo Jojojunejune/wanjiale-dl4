@@ -1,12 +1,17 @@
 {
   "domain": "wanjiale_control",
   "name": "Wanjiale DL4",
-  "codeowners": ["@Jojojunejune"],
+  "codeowners": [
+    "@Jojojunejune"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/Jojojunejune/wanjiale-dl4",
   "issue_tracker": "https://github.com/Jojojunejune/wanjiale-dl4/issues",
   "iot_class": "cloud_polling",
-  "requirements": ["pycryptodome>=3.10", "requests>=2.25"],
-  "version": "1.0.0"
+  "requirements": [
+    "pycryptodome>=3.10",
+    "requests>=2.25"
+  ],
+  "version": "1.1.0"
 }
