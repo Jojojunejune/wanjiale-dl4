@@ -1,0 +1,10 @@
+{
+  "_meta": {
+    "coverage": "DL4（WJL_001_ARZ）暂无机型专属文案。",
+    "keyField": "firm_product_model（如 WJL_001_RUB）",
+    "note": "无条目的故障值仍会显示故障码（由 features_001.FAULT_TEXT 提供），只是缺少处理建议文案。",
+    "schemaVersion": "1.0",
+    "scope": "故障文案与机型相关：同一编码在不同机型含义可能不同，故按机型存放。"
+  },
+  "devices": {}
+}
