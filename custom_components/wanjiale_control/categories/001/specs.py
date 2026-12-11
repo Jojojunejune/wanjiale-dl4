@@ -36,10 +36,7 @@ SWITCH_SPECS: Tuple[SwitchSpec, ...] = (
     SwitchSpec("增压", "boost", "1 SUR增压", "mdi:rocket-launch-outline", "set_boost", None, True),
     SwitchSpec("全天循环", "all_day", "5 全天循环", "mdi:calendar-clock", "set_all_day", "all_day"),
     SwitchSpec("点动循环", "water_control", "4 点动循环", "mdi:gesture-tap", "set_motion", "motion_on"),
-    SwitchSpec("UV杀菌", "uv", "UV杀菌", "mdi:lightbulb-on-outline", "set_uv", "uv_on"),
     SwitchSpec("巡航杀菌", "sterilize", "2 巡航杀菌", "mdi:shield-sun-outline", "set_sterilize", "sterilizing"),
-    SwitchSpec("预约", "reserve", "预约", "mdi:calendar-check-outline", "set_reserve", "reserve_on"),
-    SwitchSpec("冷气泡水", "sparkling", "冷气泡水", "mdi:soda-water", "set_sparkling", None, True),
 )
 
 
@@ -85,7 +82,6 @@ SELECT_SPECS: Tuple[SelectSpec, ...] = (
 BUTTON_SPECS: Tuple[ButtonSpec, ...] = (
     ButtonSpec("reset_water", "累计用水量清零", "mdi:water-off-outline", "reset_water_total", feature="水量/气量清零"),
     ButtonSpec("reset_gas", "累计用气量清零", "mdi:fire-off", "reset_gas_total", feature="水量/气量清零"),
-    ButtonSpec("clear_conflict", "清除预约冲突", "mdi:calendar-remove-outline", "clear_reserve_conflict", require_point="245"),
 )
 
 
@@ -130,10 +126,6 @@ SENSOR_SPECS: Tuple[SensorSpec, ...] = (
     SensorSpec("blockage_raw", "堵塞条件(原始值)", f001.DVID_BLOCKAGE, "blockage_raw",
                "mdi:pipe-valve", None, None, diagnostic=True),
     # HA 没有「时段」实体与「时刻」传感器设备类，故状态给 HH:MM 文本、属性保留原始值
-    SensorSpec("next_reserve", "下次预约时间", f001.DVID_NEXT_RESERVE, "next_reserve_time",
-               "mdi:clock-outline", format="hhmm"),
-    SensorSpec("reserve_schedule", "预约时段", f001.DVID_RESERVE_LIST, "reserve_list",
-               "mdi:calendar-multiple", format="reserve_windows"),
 )
 
 
@@ -157,10 +149,6 @@ BINARY_SENSOR_SPECS: Tuple[BinarySensorSpec, ...] = (
                      "mdi:water-check-outline", None, "drain_alarm_raw"),
     BinarySensorSpec("instant_heat_alarm", "即热报警", f001.DVID_HEAT_ALARM, "instant_heat_alarm",
                      "mdi:alert-outline", "problem", "instant_heat_alarm_raw"),
-    BinarySensorSpec("reserve_heating", "预约加热中", f001.DVID_RESERVE_HEATING, "reserve_heating",
-                     "mdi:calendar-clock", "running"),
-    BinarySensorSpec("reserve_conflict", "预约时段冲突", f001.DVID_RESERVE_CONFLICT, "reserve_conflict",
-                     "mdi:calendar-alert", "problem"),
 )
 
 
